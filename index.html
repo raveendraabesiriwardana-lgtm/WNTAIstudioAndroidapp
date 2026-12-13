@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<title>WNTGAMECHEET</title>
+<style>
+:root{--bg:#05060f;--blue:#1ec8ff;--purple:#9b4dff;--gold:#ffc61a;--text:#f2f5ff;--mute:#8e97c8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -10%,#1b1e6b 0,var(--bg) 60%) fixed;color:var(--text);font-family:system-ui,Roboto,sans-serif}
+main{padding:calc(18px + env(safe-area-inset-top)) 18px 40px;max-width:520px;margin:auto}
+.logo{display:block;width:140px;height:140px;margin:0 auto;border-radius:26px;box-shadow:0 0 30px #1ec8ff88,0 0 60px #9b4dff66}
+h1{margin:14px 0 2px;text-align:center;font-family:"Arial Black",Impact,sans-serif;font-style:italic;font-size:26px;background:linear-gradient(90deg,#fff 0 40%,var(--gold) 40%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--mute);font-size:14px;margin-bottom:14px}
+.step{background:#0d1030;border-radius:16px;padding:14px;margin-top:12px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0 0 10px;font-size:13px;color:var(--mute);line-height:1.5}
+.btn{width:100%;padding:14px 8px;border-radius:14px;border:0;font-weight:800;font-size:16px;color:#fff;background:#1c2160;margin-top:6px}
+.btn.b{background:linear-gradient(90deg,var(--blue),var(--purple))}
+.btn.g{background:linear-gradient(90deg,#ff9d00,var(--gold));color:#201400}
+.btn.r{background:#4a1530}
+.ok{color:#22c55e}.no{color:#ff8da1}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #2b3290;background:#0a0d2e;color:var(--text);font-size:16px;margin-bottom:8px}
+label{display:block;margin:8px 0 4px;color:var(--mute);font-size:13px}
+.note{font-size:12px;color:var(--mute);margin-top:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="">
+  <h1>WNTGAMECHEET</h1>
+  <div class="sub">ඕනම game / website එකක් AI එකට play කරවන්න</div>
+
+  <div class="step">
+    <h3>1. Settings</h3>
+    <label>OpenRouter API key</label>
+    <input id="key" type="password" placeholder="sk-or-v1-...">
+    <label>AI model (image බලන්න පුළුවන් එකක්)</label>
+    <input id="model" type="text" placeholder="anthropic/claude-sonnet-4.5">
+    <label>AI ට කරන්න ඕන දේ (goal)</label>
+    <input id="goal" type="text" placeholder="උදා: game එක play කරලා score එක වැඩි කරන්න">
+  </div>
+
+  <div class="step">
+    <h3>2. Display over other apps <span id="s1"></span></h3>
+    <p>🎮 button එක අනිත් apps වලට උඩින් පෙන්නන්න.</p>
+    <button class="btn b" id="b1">Allow overlay</button>
+  </div>
+
+  <div class="step">
+    <h3>3. Accessibility <span id="s2"></span></h3>
+    <p>AI එකට game එක tap/swipe කරන්න දෙන්න. Settings → Accessibility → Installed apps → WNTGAMECHEET → ON. "Restricted setting" කියලා block වුණොත් පහළ "App info" ඔබලා ⋮ → <b>Allow restricted settings</b> කරලා ආයෙ try කරන්න.</p>
+    <button class="btn b" id="b2">Open Accessibility</button>
+    <button class="btn" id="b2b">App info (Restricted settings)</button>
+  </div>
+
+  <div class="step">
+    <h3>4. Start <span id="s3"></span></h3>
+    <p>Start ඔබලා "Start now" (screen capture) allow කරන්න. ඊට පස්සේ ඔයාගේ game එක / browser එකේ game tab එක open කරලා 🎮 ඔබන්න.</p>
+    <button class="btn g" id="b3">▶ Start AI overlay</button>
+    <button class="btn r" id="b4">⏹ Stop overlay</button>
+  </div>
+  <div class="note" id="msg"></div>
+  <div class="note">⚠ AI එක තිරයේ තියෙන දේ බලලා tap කරන නිසා, game එක විතරක් open කරලා තියෙද්දී use කරන්න. සල්ලි/payment/login තියෙන තැන් වලට use කරන්න එපා.</div>
+</main>
+<script>
+const O=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Overlay;
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$("key").value=LS.get("key","");$("model").value=LS.get("model","anthropic/claude-sonnet-4.5");$("goal").value=LS.get("goal","");
+function save(){LS.set("key",$("key").value.trim());LS.set("model",$("model").value.trim()||"anthropic/claude-sonnet-4.5");LS.set("goal",$("goal").value.trim())}
+["key","model","goal"].forEach(i=>$(i).addEventListener("change",save));
+const mark=(el,ok)=>{$(el).textContent=ok?"✔":"✖";$(el).className=ok?"ok":"no"};
+async function refresh(){
+  if(!O){$("msg").textContent="⚠ මේක APK app එක ඇතුළේ විතරයි වැඩ කරන්නේ.";return}
+  try{const s=await O.status();mark("s1",s.overlay);mark("s2",s.accessibility);mark("s3",s.running)}catch(e){}
+}
+setInterval(refresh,1500);document.addEventListener("visibilitychange",refresh);refresh();
+$("b1").onclick=()=>O&&O.openOverlaySettings();
+$("b2").onclick=()=>O&&O.openAccessibilitySettings();
+$("b2b").onclick=()=>O&&O.openAppInfo();
+$("b3").onclick=async()=>{
+  save();$("msg").textContent="";
+  try{
+    await O.start({key:$("key").value.trim(),model:$("model").value.trim()||"anthropic/claude-sonnet-4.5",goal:$("goal").value.trim()});
+    $("msg").textContent="✔ Overlay start වුණා. දැන් ඔයාගේ game එක open කරන්න.";
+    setTimeout(()=>O.minimize(),600);
+  }catch(e){$("msg").textContent="⚠ "+(e.message||e)}
+};
+$("b4").onclick=()=>O&&O.stop();
+</script>
+</body>
+</html>
