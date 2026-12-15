@@ -1,0 +1,56 @@
+name: Build APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install
+        run: npm install
+      - name: Prepare web files
+        run: |
+          mkdir -p www
+          cp index.html panel.html logo.png www/
+      - name: Add Android
+        run: npx cap add android
+      - name: Native code and manifest
+        run: |
+          cp MainActivity.java OverlayPlugin.java OverlayService.java GameAccessibilityService.java android/app/src/main/java/com/wntgamecheet/app/
+          python3 patch_android.py
+      - name: App icon
+        run: |
+          pip install pillow
+          python3 make_icons.py android/app/src/main/res
+      - name: Sync
+        run: npx cap sync android
+      - name: Use fixed signing key
+        run: |
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk WNTGAMECHEET.apk
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest WNTGAMECHEET.apk --title "WNTGAMECHEET (latest)" --notes "Download WNTGAMECHEET.apk and install it."
