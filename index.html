@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>WNT ai STUDIO</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:#fff;font-family:"Google Sans",Roboto,system-ui,sans-serif;color-scheme:dark}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#000;border-bottom:1px solid #333;padding:calc(8px + env(safe-area-inset-top)) 8px 8px 16px}
+header img{width:34px;height:34px;border-radius:50%}
+header b{flex:1;font-size:19px;font-weight:500}
+#more{width:52px;height:52px;border:0;border-radius:50%;background:none;color:#fff;font-size:34px;font-weight:900}
+#more:active{background:#222}
+#menu{position:fixed;z-index:3;right:10px;top:calc(62px + env(safe-area-inset-top));background:#111;border:1px solid #444;border-radius:12px;padding:6px 0;min-width:190px}
+#menu button{width:100%;padding:15px 20px;border:0;background:none;color:#fff;font-size:17px;text-align:left}
+main{max-width:520px;margin:auto;padding:8px 16px 40px}
+.logo{display:block;width:170px;height:170px;margin:12px auto 0}
+h1{margin:12px 0 4px;text-align:center;font-size:28px;font-weight:500}
+.sub{text-align:center;color:#aaa;font-size:14px;margin-bottom:20px}
+.step{border:1px solid #333;border-radius:18px;padding:16px;margin-top:12px}
+h3{margin:0 0 8px;font-size:16px;font-weight:500}
+p{margin:0 0 10px;font-size:13px;color:#aaa;line-height:1.6}
+.btn{width:100%;padding:13px;margin-top:8px;border-radius:30px;border:1px solid #555;background:#000;color:#fff;font-size:15px;font-weight:500}
+.btn.w{background:#fff;border-color:#fff;color:#000}
+.ok,.no{color:#fff}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #444;background:#000;color:#fff;font-size:16px}
+input:focus{outline:2px solid #fff}
+label{display:block;margin:12px 0 5px;color:#aaa;font-size:13px}
+.note{font-size:12px;color:#aaa;margin-top:14px;line-height:1.6}
+#support{position:fixed;inset:0;z-index:4;background:#000;padding:calc(12px + env(safe-area-inset-top)) 16px}
+#support a{display:block;border:1px solid #333;border-radius:18px;padding:16px;margin-top:12px;color:#fff;text-decoration:none;font-size:14px;word-break:break-all}
+#support a b{display:block;font-size:17px;margin-bottom:6px}
+.tab{display:inline-block;padding:10px 4px;margin:14px 0 4px;border-bottom:3px solid #fff;font-size:17px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt=""><b>WNT ai STUDIO</b><button id="more" aria-label="Menu">⋮</button></header>
+<div id="menu" hidden><button id="openSupport">Support</button></div>
+<section id="support" hidden>
+  <button class="btn" id="closeSupport" style="width:auto;padding:10px 20px">← Back</button><br>
+  <span class="tab">Support</span>
+  <a href="https://www.bnnnetworkofcsite.abrdns.com"><b>Website</b>https://www.bnnnetworkofcsite.abrdns.com</a>
+  <a href="mailto:visionm48@gmail.com"><b>Gmail</b>visionm48@gmail.com</a>
+</section>
+<main>
+  <img class="logo" src="logo.png" alt="">
+  <h1>Game auto play ai</h1>
+  <div class="sub">ඕනම game / website එකක් AI එකට play කරවන්න</div>
+
+  <div class="step">
+    <h3>1. Settings</h3>
+    <label>OpenRouter API key</label>
+    <input id="key" type="password" placeholder="sk-or-v1-...">
+    <label>AI model (image බලන්න පුළුවන් එකක්)</label>
+    <input id="model" type="text" placeholder="anthropic/claude-sonnet-4.5">
+    <label>AI ට කරන්න ඕන දේ (goal)</label>
+    <input id="goal" type="text" placeholder="උදා: game එක play කරලා score එක වැඩි කරන්න">
+  </div>
+
+  <div class="step">
+    <h3>2. Display over other apps <span id="s1"></span></h3>
+    <p>W button එක අනිත් apps වලට උඩින් පෙන්නන්න.</p>
+    <button class="btn w" id="b1">Allow overlay</button>
+  </div>
+
+  <div class="step">
+    <h3>3. Accessibility <span id="s2"></span></h3>
+    <p>AI එකට game එක tap/swipe කරන්න දෙන්න. Settings → Accessibility → Installed apps → WNT ai STUDIO → ON. "Restricted setting" කියලා block වුණොත් පහළ "App info" ඔබලා ⋮ → <b>Allow restricted settings</b> කරලා ආයෙ try කරන්න.</p>
+    <button class="btn w" id="b2">Open Accessibility</button>
+    <button class="btn" id="b2b">App info (Restricted settings)</button>
+  </div>
+
+  <div class="step">
+    <h3>4. Start <span id="s3"></span></h3>
+    <p>Start ඔබලා "Start now" (screen capture) allow කරන්න. ඊට පස්සේ ඔයාගේ game එක / browser එකේ game tab එක open කරලා W ඔබන්න.</p>
+    <button class="btn w" id="b3">Start AI overlay</button>
+    <button class="btn" id="b4">Stop overlay</button>
+  </div>
+  <div class="step">
+    <h3>Notifications සහ Battery</h3>
+    <p>Overlay එක background එකේ නතර නොවී වැඩ කරන්න.</p>
+    <button class="btn" onclick="window.Capacitor?.Plugins?.Files?.request({name:'notify'})">Allow notifications</button>
+    <button class="btn" onclick="window.Capacitor?.Plugins?.Files?.request({name:'battery'})">Battery settings</button>
+  </div>
+  <div class="note" id="msg"></div>
+  <div class="note">! AI එක තිරයේ තියෙන දේ බලලා tap කරන නිසා, game එක විතරක් open කරලා තියෙද්දී use කරන්න. සල්ලි/payment/login තියෙන තැන් වලට use කරන්න එපා.</div>
+</main>
+<script>
+const O=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Overlay;
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$("key").value=LS.get("key","");$("model").value=LS.get("model","anthropic/claude-sonnet-4.5");$("goal").value=LS.get("goal","");
+function save(){LS.set("key",$("key").value.trim());LS.set("model",$("model").value.trim()||"anthropic/claude-sonnet-4.5");LS.set("goal",$("goal").value.trim())}
+["key","model","goal"].forEach(i=>$(i).addEventListener("change",save));
+const mark=(el,ok)=>{$(el).textContent=ok?"✔":"✖";$(el).className=ok?"ok":"no"};
+async function refresh(){
+  if(!O){$("msg").textContent="! මේක APK app එක ඇතුළේ විතරයි වැඩ කරන්නේ.";return}
+  try{const s=await O.status();mark("s1",s.overlay);mark("s2",s.accessibility);mark("s3",s.running)}catch(e){}
+}
+setInterval(refresh,1500);document.addEventListener("visibilitychange",refresh);refresh();
+$("b1").onclick=()=>O&&O.openOverlaySettings();
+$("b2").onclick=()=>O&&O.openAccessibilitySettings();
+$("b2b").onclick=()=>O&&O.openAppInfo();
+$("b3").onclick=async()=>{
+  save();$("msg").textContent="";
+  try{
+    await O.start({key:$("key").value.trim(),model:$("model").value.trim()||"anthropic/claude-sonnet-4.5",goal:$("goal").value.trim()});
+    $("msg").textContent="✔ Overlay start වුණා. දැන් ඔයාගේ game එක open කරන්න.";
+    setTimeout(()=>O.minimize(),600);
+  }catch(e){$("msg").textContent="! "+(e.message||e)}
+};
+$("b4").onclick=()=>O&&O.stop();
+$("more").onclick=e=>{e.stopPropagation();$("menu").hidden=!$("menu").hidden};
+document.addEventListener("click",()=>$("menu").hidden=true);
+$("openSupport").onclick=()=>$("support").hidden=false;
+$("closeSupport").onclick=()=>$("support").hidden=true;
+</script>
+<script src="files.js"></script>
+</body>
+</html>
